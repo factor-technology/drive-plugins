@@ -19,7 +19,7 @@ connector's server entry. Hosts that take plugins (Cowork, Claude Code) accept
 the file directly.
 
 It is built per backend, because the URL is baked in — `geosteering-agent-<v>`
-is production, `geosteering-agent-dev-<v>` is dev, and the dev one carries a
+is production, `geosteering-agent-dev-<v>` is dev, and the dev one has a
 distinct plugin name so both can be installed at once. Hand a customer the
 production file. Build both with `yarn workspace agent build:plugin`.
 
@@ -45,6 +45,15 @@ the equivalent):
    itself, opens a browser for the user to sign in to Drive and approve the
    permissions, and stores the resulting token. There is no client id, secret,
    or callback URL for the user to configure.
+   The user signs in as on Drive's own sign-in page. A person whose company
+   has set up Factor Drive for sign-in with their work account enters their
+   company email under **Corporate email**, then signs in on the company's
+   own page as they normally do at work. If the page comes back with that
+   box empty, Drive has no company sign-in for that email address, and the
+   person signs in the other way. Anyone else enters their username under
+   **With existing account**, then a passkey or a password (a password also
+   asks for a code from an authenticator app). See the User Guide's
+   introduction (`references/user-guide/guide/introduction.md`, "Signing in").
 3. Tools appear under the connector's name. Permissions can be re-approved
    later by reconnecting — which is the fix when a call is refused for lack of
    a permission scope.
@@ -86,7 +95,7 @@ Two notes worth knowing:
   `create_upload` (the staged large-file send).
 
 **Deliberately absent** — the catalog runs inside the Drive server, shared by
-every user, so it carries no filesystem readers and no raw HTTP escape hatch:
+every user, so it has no filesystem readers and no raw HTTP escape hatch:
 
 - No local-file tools, and no tool takes a path: a path would name the Drive
   server's own disk. A large LAS comes in through `create_upload` plus a send
