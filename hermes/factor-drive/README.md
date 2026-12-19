@@ -90,5 +90,5 @@ browser tools. The steering decision stays with the geologist.
 
 ---
 
-`factor-drive` 0.5.100 · connector `https://drive.factor.technology/mcp` ·
+`factor-drive` 1.0.0 · connector `https://drive.factor.technology/mcp` ·
 built from the drive-app monorepo with `yarn workspace agent build:plugin`.

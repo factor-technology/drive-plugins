@@ -13,13 +13,13 @@ The final step configures and launches the computation.
 
 ## All run options
 
-The full panel opens on the **Run** box: a readiness message tells you whether the project can run and what, if anything, is missing, with the run buttons and **Automatic runs** under it. The run options, the notifications and autotargeting follow.
+The full panel opens on the **Run** box, with the run buttons and **Automatic runs**. A message above the buttons appears when something is missing, when **Run** is disabled, or when **Run** will also turn on Automatic runs. Hover over the **Automatic runs** switch to see who turned it on and when the last automatic run started. The run options, the notifications and autotargeting follow.
 
 ## Compute range
 
 | Field | Meaning |
 |---|---|
-| **First MD to Compute** | Where the computation starts. Aligning the logs sets this automatically; otherwise start a little above where the well enters the zone of interest. Set by the interpretation when one is chosen under *Extend existing interpretation*. |
+| **First MD to Compute** | The MD where the type log lines up with the well. The computation starts there, or at the end of the interpretation it follows. Aligning the logs sets this automatically; otherwise choose an MD a little above where the well enters the zone of interest. If you change it, check that the logs still line up, then press **Reset and Run**. The field is disabled while an interpretation is chosen under **Extend existing interpretation**, or while the computation follows an interpretation. |
 | **Last MD to Compute** | Optional stop point. Typical use: test a parameter change on a short stretch before committing to a whole-well recompute. Disabled while *Compute to last MD in well* is ticked. |
 | **Extrapolate trajectory distance** | Projects the trajectory this far past the last survey so gamma data beyond the last survey still yields a provisional structure ahead of the bit. 0 disables. |
 | **Compute to last MD in well** | Convenience checkbox: always compute to the end of the data. |
@@ -30,7 +30,7 @@ Two checkboxes ask Drive to alert you when the computed interpretation indicates
 
 ## Other settings
 
-- **Extend existing interpretation** — pick a saved manual interpretation for the computation to extend, instead of extending its own prior result.
+- **Extend existing interpretation** — a list of your saved interpretations and the **Auto-picked horizons** of the latest run. [Following an alternative](../results.md#following-an-alternative) explains how to choose a horizon on the cross section and follow it. On a project that has results, Drive asks you to confirm a choice, because it will then reset the project: the computed results will be cleared, and the next run will apply the choice. On a project with no results, Drive saves the choice without asking, and the next **Run** will apply it. When you choose an auto-picked horizon, Drive also saves a copy of it as an interpretation named after it (for example Auto 020 copy), and the copy becomes the choice. The copy leaves out any part of the horizon past the last survey station. After the run, the list shows the interpretation in use. A later **Reset and Run** will start from it again. To go back to starting from **First MD to Compute**, choose **none** and confirm the reset. If the list says *Reset and Run will apply this choice*, the project has results and a choice is waiting, for example one your agent made: press **Reset and Run** to apply it, or choose the interpretation in use again (**none** if there is none) to cancel it. **Extend** is disabled while a choice is waiting. The computation starts at the interpretation's last point, at its depth, and needs gamma and survey data past it. Later **Extend** runs and Automatic runs will keep following it, so you will need to choose it only once. Editing, renaming or deleting the interpretation afterwards does not change what the computation follows.
 - **Autotargeting** (experimental; a section that opens when you click its title) — proposes steering targets: enable it and set the centerline depth below top of target, the corridor above/below the centerline, and a dogleg-severity penalty coefficient.
 - **Executor** — the compute tier, with its GPU memory: **Small** (24 GB, the default), **Medium** (48 GB), or **Large** (96 GB). **X-large** (180 GB) and **XX-large** (288 GB) are listed but not available yet. Use **Medium** whenever fault modeling is on (Expected faults above 0 on any range); otherwise use Small. Beyond that, go up a tier only when a run actually fails with an out-of-memory or timeout error; a generic runtime error is *not* an out-of-memory signal, and escalating the tier won't fix it.
 
