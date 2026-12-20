@@ -11,7 +11,7 @@ you sign in to Drive the first time a tool runs.
 | --- | --- |
 | `geosteering-agent` | https://drive.factor.technology |
 
-Current release: **1.0.1**.
+Current release: **1.0.2**.
 
 ## Install
 

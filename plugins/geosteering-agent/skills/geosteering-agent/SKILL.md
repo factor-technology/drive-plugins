@@ -3,12 +3,12 @@ name: geosteering-agent
 description: "Use when acting as the Factor Drive geosteering copilot: reading and judging job results (marginals, MPE, the auto-picked horizons, whether the well is in the target), setting up or changing a Drive project (pilot wells and type logs, formation markers, the active well's survey and logs, alignment, dip, faults, job parameters, WITSML, reruns and resets), tuning a run, or answering how Drive works, including what a free account may do and how many free resteers are left. Also use when the type log correlates poorly with the lateral, or when the user wants to derive a type log from the well itself. Its guidance is read from the Factor Drive connector, which must be connected."
 license: LicenseRef-Factor-Technology
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
   author: "Factor Technology"
   tags: "geosteering, drive, agent, petroleum, interpretation"
-  source_commit: "7268a47e2e2fe12b8081e4f918b08b7a634adad4"
-  source_commit_date: "2026-12-19T19:20:10-06:00"
-  built_at: "2026-12-19T19:20:10-06:00"
+  source_commit: "0834a5b841f8db8deac83bc4c1ff654415c7534d"
+  source_commit_date: "2026-12-19T20:13:10-06:00"
+  built_at: "2026-12-19T20:13:10-06:00"
 ---
 
 # Geosteering Agent (Factor Drive)
@@ -26,7 +26,7 @@ sign-in, so it is always the guidance that matches the tools the connector
 serves.
 
 > **Provenance:** this bundle was generated from drive-app commit
-> `7268a47e2e2f` (2026-12-19T19:20:10-06:00). See `VERSION`.
+> `0834a5b841f8` (2026-12-19T20:13:10-06:00). See `VERSION`.
 
 ## When to Use
 
