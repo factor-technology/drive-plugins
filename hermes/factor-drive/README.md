@@ -147,5 +147,5 @@ steering decision stays with the geologist.
 
 ---
 
-`factor-drive` 1.1.0 · connector `https://drive.factor.technology/mcp` ·
+`factor-drive` 1.1.1 · connector `https://drive.factor.technology/mcp` ·
 built from the drive-app monorepo with `yarn workspace agent build:plugin`.
